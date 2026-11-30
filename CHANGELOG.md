@@ -2,6 +2,32 @@
 
 ---
 
+## [1.4.5] [Pre-Release] - 2026-11-30
+> Memory Churn Reduction & Fixes
+
+## Language Server
+
+- Improve memory usage on large workspaces.
+- Improve indexing and analysis speed on large workspaces, and speed up reloads of unchanged files.
+- Fix false realm mismatch reports when the workspace is opened at a gamemode or addon folder.
+- Fix hovers losing a documented type when the variable is assigned `nil`.
+- Fix which function a call resolves to being unstable between runs.
+- Fix analysis looping when two tables are built from each other.
+- Fix fields written from several places keeping old types after one of the writers is removed.
+- Fix false `undefined-field` warnings on setter calls with operator overload arguments.
+- Fix a type alias nested inside a union not resolving.
+- Fix members inherited from a generic base class not resolving in some cases.
+- Fix types going stale after an edit makes a function start using its callback parameter.
+- Fix property name completions staying stale after edits.
+- Fix diagnostics going stale when a file changes on disk during re-analysis.
+- Fix types of `AccessorFunc` setters being unstable.
+- Improve startup on large workspaces when many editor events arrive while the workspace loads.
+- Fix repeated saves queuing up while the server is busy, including across open and close cycles.
+- Fix the server stalling when a request to the editor cannot be sent or answered.
+- Fix saves stalling analysis while configuration schemas load, and re-check files once a schema becomes available.
+
+---
+
 ## [1.4.4] [Stable] - 2026-11-26
 > Memory, Performance & Stability Hotfix
 
