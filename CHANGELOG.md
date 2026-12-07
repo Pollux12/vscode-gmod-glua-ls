@@ -2,6 +2,23 @@
 
 ---
 
+## [1.4.6] [Pre-Release] - 2026-12-07
+> Large Workspace Performance & Fixes
+
+## Language Server
+
+- Improve initial indexing and diagnostics speed on large workspaces, including whole Garry's Mod folders.
+- Reduce peak memory usage while loading and analysing large workspaces.
+- Speed up re-analysis after edits, especially in files with many flow conditions or calls to `net` helpers.
+- Fix recursive `net.Receive` helpers missing receivers depending on the order their callers are analysed.
+- Fix `pairs` loops ignoring an explicit `@as` type on the iterator call.
+- Fix an empty `DEFINE_BASECLASS()` call overriding a valid base class while editing.
+- Fix inherited member types becoming unknown when a field update reads its own value.
+- Fix fields written through a local set to `make_instance() or {}` being attached to the factory's class instead of the fallback table.
+- Fix type narrowing for nullable aliases and large unions, including unions containing signed zero.
+
+---
+
 ## [1.4.5] [Pre-Release] - 2026-11-30
 > Memory Churn Reduction & Fixes
 
