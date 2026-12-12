@@ -2,6 +2,13 @@
 
 ---
 
+## [1.4.7] [Stable] - 2026-12-12
+> Additional performance and memory optimisations
+
+- All changes from 1.4.4 -> 1.4.6
+
+---
+
 ## [1.4.6] [Pre-Release] - 2026-12-07
 > Large Workspace Performance & Fixes
 
