@@ -56,45 +56,71 @@
 
 Visual Studio Code extension for **[gmod-glua-ls](https://github.com/Pollux12/gmod-glua-ls)**, a rust-based language server, debugger and toolkit for Garry's Mod GLua development.
 
-
-<p align="center">
-  <video src="https://github.com/user-attachments/assets/a60c55ed-2d9d-4536-8ecd-c12a62593b65" poster="https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/poster.png" controls muted width="100%">
-    <a href="https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/hero.mp4">
-      <img src="https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/poster.png" alt="Feature overview video" width="100%">
-      <br>Click to view the video
-    </a>
-  </video>
-</p>
-
-
+https://github.com/user-attachments/assets/a60c55ed-2d9d-4536-8ecd-c12a62593b65
 
 ---
 
-## Core language server
+## Features
 
-Full documentation, signatures, realm, and other important information for all Garry's mod functions, including your own code (even if not annotated). Diagnostics flag any potential mistakes, helping catch errors sooner. Go to definition, find references, rename, formatting and inlay hints work the way you would expect from any language server.
+### Language Server
+
+Contains everything you'd expect from a language server.
+
+- Completions / Intellisense
+- Hover documentation
+- Type and symbol inference
+- Diagnostics
+- Quick fixes
+- Go to Definition
+- Find References
+- Document links
+- Symbol rename
+- Code formatting
+- Syntax Highlighting
+- Inlay hints
+- Code Lens
 
 ![Completion and hover](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/completion-hover.gif)
 
 ![Completion with documentation](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/completion-docs.png)
 
-## Realm awareness
+---
 
-The extension knows whether each file and function is server, client or shared, gives you relevant warnings when using the wrong realm, and only shows valid suggestions for your current realm.
+### Realm awareness
+
+GLuaLS automatically detects realms for files and scopes.
+
+- Per-file and per-scope realm inference
+- Wrong-realm diagnostics
+- Realm badges on all functions
+- `@realm` overrides
 
 ![Realm awareness](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/realm-check.gif)
 
-## Network validation
+### Network validation
 
-The code that sends a net message and the code that receives it usually live in different files. The extension links them, warns when the two sides disagree, and helps you easily write them via autocomplete.
+GLuaLS links the code that sends and receives each network message.
+
+- Net message completion and hover (names and send/receive pairs)
+- Net send/receive type detection
+- Net diagnostics for incorrect usage and mismatched senders and receivers
+- Cross-file message references
+- `net` wrapper detection
 
 ![Net message validation](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/net-messages.gif)
 
 ![Net read completion](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/net-read-completion.png)
 
-## Hooks
+---
 
-The language server detects hooks, including your own custom hooks, to provide full information such as callers, autocomplete, annotations and more. Includes support for plugin hooks such as those in Helix.
+### Hooks and plugins
+
+GLuaLS automatically detects hooks, including plugin hooks in gamemodes such as Helix.
+
+- Hook completion and hover
+- Callback parameter inference
+- `@hook` annotations
+- Helix-style and custom plugin support
 
 ![Hook completion](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/hooks.gif)
 
@@ -104,7 +130,20 @@ The language server detects hooks, including your own custom hooks, to provide f
 
 ## Scripted classes and references
 
-Entities, weapons, tools, plugins (such as in Helix), VGUI panels and other scripted classes are recognised from your folder layout. What `NetworkVar` and `AccessorFunc` create gets completion and find references like any other member. The class explorer lists your classes, materials and sounds, and templates create new ones.
+GLuaLS detects entities and other scripted classes, including custom classes, from folder layouts or registration functions.
+
+For example, if your gamemode defines items in specific folders, GLuaLS can recognise those files as classes.
+
+- Scripted class detection (including inheritance)
+- Metatable detection
+- VGUI detection
+- Dynamic entity, class and metatable fields
+- `NetworkVar` member inference
+- `AccessorFunc` member inference
+- Generated member completion
+- Generated member references
+- Class Explorer
+- Class templates
 
 ![Class explorer](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/scripted-classes.gif)
 
@@ -112,37 +151,89 @@ Entities, weapons, tools, plugins (such as in Helix), VGUI panels and other scri
 
 ![Find references](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/find-references.png)
 
-## Advanced Debugger
+---
 
-Debug a local SRCDS server (and/or gmod client) from VS Code instead of adding print statements. Set breakpoints, step through code and inspect variables, or run Lua and console commands on the server or client without leaving the editor.
+### Advanced Debugger
+
+The integrated debugger supports both server and client. Set breakpoints to pause execution, then inspect or edit variables.
+
+- Server and client debugging
+- Debugger setup wizard
+- Conditional breakpoints
+- Breakpoint hit counts
+- Stepping
+- Variable editing
+- Server logpoints
+- Lua execution
+- Console commands
+- Server-side Lua reload
 
 ![Debugger](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/debugger.gif)
 
-The entity explorer lists every entity in the game with its values and NetworkVars, and lets you edit them live.
+- Entity Explorer
+- Entity search and filters
+- Entity tables and NetworkVars
+- Entity value editing
 
 ![Entity explorer](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/entity-explorer.gif)
 
-Runtime Lua errors from the game are collected in one place, and each one links to its source.
+- Runtime error history
+- Error grouping and counts
+- Stack trace navigation
+- Pause on error
 
 ![Runtime errors](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/runtime-errors.gif)
 
 ![Runtime error and matching diagnostic](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/runtime-errors.png)
 
-## AI agents (MCP)
+---
 
-Turn on the optional MCP server (off by default) and AI agents such as Claude Code, Codex, GitHub Copilot and Cursor can work with your GMod server through the debugger. They can run Lua and see what it returned, read the console and Lua errors, set breakpoints and logpoints, step through code and read locals, and check code with GLuaLS diagnostics. Run **GLuaLS: Set Up AI Agent (MCP)** to connect an agent. It covers the server realm and pairs well with a clientside MCP such as [gmcl_mcp](https://github.com/TomDotBat/gmcl_mcp). See the [AI agents guide](https://gluals.arnux.net/debugger/ai-agents).
+### AI agents (MCP)
 
-## Configuration and formatting
+The extension exposes language server and debugger tools to AI agents via MCP. The integration requires the extension and debugger, works server-side, and can run alongside a client-side MCP server.
 
-A settings panel lets you adjust or turn off any diagnostic that doesn't suit your codebase, without editing JSON. The built-in formatter has presets such as CFC, with the individual options available.
+- Opt-in localhost MCP
+- [MCP setup command](https://gluals.arnux.net/debugger/ai-agents)
+- Server debugger auto-attach
+- Breakpoint and stepping tools
+- Logpoints and function traces
+- Lua execution
+- Console commands
+- Code execution toggle
+- Console and error logs
+- Diagnostics and symbol lookup
+
+---
+
+### Configuration and formatting
+
+- Settings panel
+- Shared `.gluarc.json`
+- Diagnostic severity overrides
+- Formatting presets (such as CFC)
+- EditorConfig support
+- External formatters
+- Selection formatting
+- Minimal-diff formatting
 
 ![Settings panel](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/settings-panel.png)
 
 ![Settings panel formatter options](https://raw.githubusercontent.com/Pollux12/vscode-gmod-glua-ls/refs/heads/main/media/settings-formatter.gif)
 
-## Workspace support
+---
 
-Setup is automatic for most codebases. Addon and gamemode layouts are detected, and annotations and the debugger are installed and kept up to date for you. It is built for large codebases and [multi-root workspaces](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces), such as a gamemode open alongside its addons.
+### Workspace support
+
+- Addon and gamemode detection
+- Base gamemode detection
+- Active gamemode selection
+- Multi-root workspaces
+- Layered settings
+- External libraries
+- Workspace exclusions
+- Lua path completion
+- File-move path updates
+- Annotation and debugger updater
 
 Documentation is available at: https://gluals.arnux.net/
 
@@ -150,11 +241,11 @@ Documentation is available at: https://gluals.arnux.net/
 
 ## Troubleshooting
 
-This extension uses the dedicated `glua` language mode. Make sure this is set for any Garry's Mod Lua files in the bottom right of VSCode (language selection). The extension will offer to do this if it detects a Garry's Mod file open without it being set to `glua`.
+This extension adds a dedicated `glua` language. Make sure this is set for any Garry's Mod Lua files in the bottom right of VSCode (language selection). The extension will offer to do this if it detects a Garry's Mod file open without it being set to `glua`. The extension "GLua Enhanced" will conflict due to it also adding this language.
 
 The debugger is only designed to be used on local development servers, please do not install the binary module on production servers. `gm_rdb` only accepts localhost connections by default. If you need remote attach, start Garry's Mod or SRCDS with `-rdb_allow_remote`. `rdb.activate(...)` keeps the server running by default. If you want it to pause on the next hook event instead, add `-rdb_pause_on_activate`. This extension has only been tested with VSCode and may not work with forks.
 
-This extension is primarily designed and tested for addon and/or gamemode development setup within an SRCDS server. If you're doing something outside of this structure, some features may not work or may require manual configuration. The extension currently expects each added workspace folder root to be within either `garrysmod/addons` or `garrysmod/gamemodes`. If you need to edit multiple folders at the same time (such as gamemode alongside addons), I'd recommend adding each individual gamemode or addon as a folder within a [multi-root workspace,](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces) rather than opening the entire garrysmod folder within VSCode.
+This extension is primarily designed and tested for addon and/or gamemode development setup within an SRCDS server. If you're doing something outside of this structure, some features may not work or may require manual configuration. The extension currently assumes a standard garry's mod folder structure for automatic addon detection. If you need to edit multiple folders at the same time (such as gamemode alongside addons), you can either simply open the root garrysmod folder, or add each individual gamemode/addon as a folder within a [multi-root workspace,](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces). If you open the root garrysmod folder as a single workspace, you will be prompted to select the gamemode you are working on (base gamemodes are detected and loaded automatically, so for example if you had helix and your own schema gamemodes, you would select your schema gamemode, which will also load helix alongside it automatically since it will detect it is a base).
 
 If you have any advanced configuration (e.g. not using standard Garry's Mod folder structure) that seems to not work, please create an issue that details what your structure looks like, so that I can add support for it via the configuration system.
 
