@@ -9,6 +9,8 @@
 
 - Improve editing speed on large workspaces by up to 3x.
 - Improve workspace diagnostics speed.
+- Improve autocomplete speed with many `table.Inherit` calls.
+- Improve speed of long generic chains.
 - Reduce peak memory usage by over 40% on large workspaces.
 - Add parameter type inference from function calls.
 - Add parameter type inference for callbacks.
@@ -19,6 +21,7 @@
 - Add type narrowing after assertion helpers.
 - Fix missing fields on tables passed to register functions.
 - Fix `table.Inherit` not adding the base table's fields.
+- Fix missing fields on `---@type` tables filled by `table.Inherit` or a local helper function.
 - Fix `rawget` returning an unknown type on tables with a metatable.
 - Fix saved panel methods losing their type when overridden.
 - Fix false `param-type-mismatch` warnings when passing `nil` to parameters with a default.
