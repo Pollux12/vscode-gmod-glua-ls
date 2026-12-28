@@ -2,6 +2,42 @@
 
 ---
 
+## [1.4.8] [Pre-Release] - 2026-12-28
+> Performance, Metatables & Type Inference
+
+## Language Server
+
+- Improve editing speed on large workspaces by up to 3x.
+- Improve workspace diagnostics speed.
+- Reduce peak memory usage by over 40% on large workspaces.
+- Add parameter type inference from function calls.
+- Add parameter type inference for callbacks.
+- Add type inference for `net.ReadTable()`.
+- Add support for more metatable patterns, including `__call`, operators and `debug.setmetatable`.
+- Add support for custom class loaders.
+- Add links and go to definition for `include`, `AddCSLuaFile` and `CompileFile` paths.
+- Add type narrowing after assertion helpers.
+- Fix missing fields on tables passed to register functions.
+- Fix `table.Inherit` not adding the base table's fields.
+- Fix `rawget` returning an unknown type on tables with a metatable.
+- Fix saved panel methods losing their type when overridden.
+- Fix false `param-type-mismatch` warnings when passing `nil` to parameters with a default.
+- Fix analysis hanging on some generic function loops.
+- Fix analysis hanging on some deep metatable inheritance chains.
+- Fix types and diagnostics going stale after edits.
+- Fix diagnostics showing on annotation files on Windows.
+
+## Annotations
+
+- Add class support for `RegisterMetaTable` and `FindMetaTable`.
+- Add missing fields to `Entity`, `DLabel`, `DPanel` and `Problem`.
+- Add `PLAYER` hooks to player classes.
+- Improve `TextData` required fields and defaults.
+- Fix optional arguments of `Derma_Message`, `ChangeBackground`, `RenderDoF` and `AddConsoleCommand`.
+- Fix `DrawTexturize` and `debug.setmetatable` parameter types.
+
+---
+
 ## [1.4.7] [Stable] - 2026-12-12
 > Additional performance and memory optimisations
 
