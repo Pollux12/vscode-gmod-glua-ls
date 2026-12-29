@@ -277,7 +277,7 @@ export class EmmyContext implements vscode.Disposable {
             },
             {
                 label: '$(debug) Setup Debugger',
-                description: 'Configure GMod debugger',
+                description: 'Configure debugger',
                 detail: 'Run the debugger configuration wizard',
             },
             {

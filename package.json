@@ -172,7 +172,7 @@
             },
             {
                 "command": "gluals.gmod.showRealmMenu",
-                "title": "Open GMod Realm Menu",
+                "title": "Open Realm Menu",
                 "category": "GLua"
             },
             {
@@ -397,7 +397,7 @@
         "debuggers": [
             {
                 "type": "gluals_gmod",
-                "label": "GMod Remote Debug",
+                "label": "Server Remote Debug",
                 "program": "./out/debugger/gmod_debugger/GmodDebugAdapter.js",
                 "runtime": "node",
                 "configurationAttributes": {
@@ -565,7 +565,7 @@
             },
             {
                 "type": "gluals_gmod_client",
-                "label": "GMod Client Remote Debug",
+                "label": "Client Remote Debug",
                 "program": "./out/debugger/gmod_debugger/GmodDebugAdapter.js",
                 "runtime": "node",
                 "configurationAttributes": {
@@ -621,7 +621,7 @@
                 ],
                 "configurationSnippets": [
                     {
-                        "label": "GMod Client: Attach (rdb_client)",
+                        "label": "Client: Attach (rdb_client)",
                         "description": "Attach the GLuaLS debugger to a running GMod client via rdb_client from a workspace inside garrysmod/addons or garrysmod/gamemodes; run GLuaLS: Configure Debugger for other layouts.",
                         "body": {
                             "type": "gluals_gmod_client",
@@ -1649,12 +1649,12 @@
                     "gluals.gmod.autoLoadAnnotations": {
                         "type": "boolean",
                         "default": true,
-                        "markdownDescription": "Automatically download and load Garry's Mod GLuaLS annotations as a core library. By default, `auto` channel selection follows the extension build channel (`gluals-annotations` for stable builds, `gluals-annotations-prerelease` for pre-release builds). Disable this if you want to manage annotations manually or use a custom set."
+                        "markdownDescription": "Automatically download and load annotations as a core library. By default, `auto` channel selection follows the extension build channel (`gluals-annotations` for stable builds, `gluals-annotations-prerelease` for pre-release builds). Disable this if you want to manage annotations manually or use a custom set."
                     },
                     "gluals.gmod.annotationsRepository": {
                         "type": "string",
                         "default": "Pollux12/annotations-gmod-glua-ls",
-                        "markdownDescription": "GitHub repository used for automatic GMod annotation downloads. Accepts `owner/repository` or a GitHub repository URL."
+                        "markdownDescription": "GitHub repository used for automatic annotation downloads. Accepts `owner/repository` or a GitHub repository URL."
                     },
                     "gluals.gmod.annotationsChannel": {
                         "type": "string",
@@ -1664,17 +1664,17 @@
                             "prerelease"
                         ],
                         "default": "auto",
-                        "markdownDescription": "Channel used for automatic GMod annotation downloads when no branch or commit hash is set. `auto` follows the extension build. `stable` uses `gluals-annotations`. `prerelease` uses `gluals-annotations-prerelease`."
+                        "markdownDescription": "Channel used for automatic annotation downloads when no branch or commit hash is set. `auto` follows the extension build. `stable` uses `gluals-annotations`. `prerelease` uses `gluals-annotations-prerelease`."
                     },
                     "gluals.gmod.annotationsBranch": {
                         "type": "string",
                         "default": "gluals-annotations",
-                        "markdownDescription": "Advanced setting. Download GMod annotations from this branch instead of the selected channel. The branch must contain generated annotation files and `__metadata.json` at its root. Plugin branches (`gluals-annotations-plugin-*` and `gluals-annotations-prerelease-plugin-*`) are not supported here."
+                        "markdownDescription": "Advanced setting. Download annotations from this branch instead of the selected channel. The branch must contain generated annotation files and `__metadata.json` at its root. Plugin branches (`gluals-annotations-plugin-*` and `gluals-annotations-prerelease-plugin-*`) are not supported here."
                     },
                     "gluals.gmod.annotationsCommit": {
                         "type": "string",
                         "default": "",
-                        "markdownDescription": "Advanced setting. Download GMod annotations from this exact 40-character commit hash. This stops automatic annotation update checks and may not match the bundled GLuaLS version."
+                        "markdownDescription": "Advanced setting. Download annotations from this exact 40-character commit hash. This stops automatic annotation update checks and may not match the bundled GLuaLS version."
                     },
                     "gluals.gmod.autoCheckAnnotationUpdates": {
                         "type": "boolean",
@@ -1838,7 +1838,7 @@
                     "gluals.ls.annotationPath": {
                         "type": "string",
                         "default": "",
-                        "markdownDescription": "Override path to GMod annotations directory. When set, disables built-in annotations and uses the specified path instead. Useful for testing and debugging with custom annotation sets."
+                        "markdownDescription": "Override the path to the annotations directory. When set, disables built-in annotations and uses the specified path instead. Useful for testing and debugging with custom annotation sets."
                     },
                     "gluals.ls.globalConfigPath": {
                         "type": "string",
@@ -2311,7 +2311,7 @@
                     {
                         "id": "installAnnotations",
                         "title": "Install Type Annotations",
-                        "description": "Download GMod API annotations to enable autocomplete and type hints.\n\n[Download Annotations](command:gluals.gmod.updateAnnotations)",
+                        "description": "Download API annotations to enable autocomplete and type hints.\n\n[Download Annotations](command:gluals.gmod.updateAnnotations)",
                         "media": {
                             "markdown": "res/walkthrough/annotations.md"
                         },

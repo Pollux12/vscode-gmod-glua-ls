@@ -146,11 +146,11 @@ export function describeAnnotationSource(source: AnnotationSource): string {
 export function buildAnnotationSourceWarning(config: AnnotationSourceConfig, source: AnnotationSource): string | undefined {
     const commit = normalizeCommit(config.commit);
     if (commit) {
-        return `Using pinned GMod annotations commit (${describeAnnotationSource(source)}) from settings ("gluals.gmod.annotationsCommit"). Automatic updates are turned off and annotations may not match your GLuaLS version.`;
+        return `Using pinned annotations commit (${describeAnnotationSource(source)}) from settings ("gluals.gmod.annotationsCommit"). Automatic updates are turned off and annotations may not match your GLuaLS version.`;
     }
 
     if (config.hasExplicitBranch) {
-        return `Using custom GMod annotations branch (${describeAnnotationSource(source)}) from settings ("gluals.gmod.annotationsBranch"). This overrides automatic updates and may not match your GLuaLS version.`;
+        return `Using custom annotations branch (${describeAnnotationSource(source)}) from settings ("gluals.gmod.annotationsBranch"). This overrides automatic updates and may not match your GLuaLS version.`;
     }
 
     const channel = normalizeAnnotationChannel(config.channel);

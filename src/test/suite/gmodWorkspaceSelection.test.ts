@@ -148,7 +148,7 @@ suite('GMod Workspace Selection', () => {
         const second = makeRoot({ folderUri: 'file:///other/Server', activeGamemode: 'darkrp' });
 
         assert.strictEqual(statusText([first, first]), 'GLuaLS: helix');
-        assert.strictEqual(statusText([first, second]), 'GLuaLS: 2 GMod folders');
+        assert.strictEqual(statusText([first, second]), 'GLuaLS: 2 folders');
         assert.strictEqual(
             statusTooltip([first]),
             'GarrysMod: helix\n  ulx\nClick to select the gamemode',

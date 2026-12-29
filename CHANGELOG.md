@@ -3,7 +3,7 @@
 ---
 
 ## [Unreleased]
-> GMod name completion and navigation
+> Name completion and navigation
 
 ## Language Server
 

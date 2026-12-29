@@ -202,7 +202,7 @@ export function statusText(roots: readonly GmodRoot[]): string {
     if (labels.size === 1) {
         return `GLuaLS: ${[...labels][0]}`;
     }
-    return `GLuaLS: ${roots.length} GMod folders`;
+    return `GLuaLS: ${roots.length} folders`;
 }
 
 export function statusBackground(roots: readonly GmodRoot[]): string | undefined {

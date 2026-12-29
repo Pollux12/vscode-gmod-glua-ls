@@ -1071,7 +1071,7 @@ async function pickWorkspaceFolder(): Promise<vscode.WorkspaceFolder | undefined
             folder,
         })),
         {
-            title: 'GMod Debugger Setup — Select Workspace',
+            title: 'Debugger Setup — Select Workspace',
             placeHolder: 'Choose the workspace folder to configure',
             ignoreFocusOut: true,
         }
@@ -1122,7 +1122,7 @@ async function promptForSrcdsPath(
         );
 
         const picked = await vscode.window.showQuickPick(options, {
-            title: 'GMod Debugger Setup (1/4) — SRCDS Root Path',
+            title: 'Debugger Setup (1/4) — SRCDS Root Path',
             placeHolder: detectedSrcdsPath && !detectedSrcdsPathValid
                 ? 'Detected workspace path is not a valid SRCDS root; choose or enter your actual SRCDS path'
                 : 'Workspace auto-detection is attempted first; choose or enter SRCDS root if needed',
@@ -1277,14 +1277,14 @@ export async function promptForClientGarrysmodPath(context: vscode.ExtensionCont
         );
 
         const picked = await vscode.window.showQuickPick(options, {
-            title: 'GMod Client Debugger — Garry\'s Mod Install Path',
+            title: 'Client Debugger — Garry\'s Mod Install Path',
             placeHolder: (detectedValidation && detectedValidation.warnings.length > 0)
                 ? 'Auto-detected client path did not pass validation; choose or enter the correct client install path'
                 : 'Choose the game install root (or garrysmod folder) for client debugger installation',
             ignoreFocusOut: true,
         });
         if (!picked) {
-            const cancelAction = await askWizardChoice('GMod Client Debugger', 'Client install path selection was cancelled', [
+            const cancelAction = await askWizardChoice('Client Debugger', 'Client install path selection was cancelled', [
                 { label: '$(arrow-left) Back to path selection', value: 'back' as const },
                 { label: '$(remove) Skip the client debugger step', value: 'skip' as const },
             ]);
@@ -1454,7 +1454,7 @@ async function runOptionalClientDebuggerStep(
             },
         ],
         {
-            title: 'GMod Debugger Setup — Optional Client Debugger Step',
+            title: 'Debugger Setup — Optional Client Debugger Step',
             placeHolder: 'Install client debugger (rdb_client) in your Garry\'s Mod game folder?',
             ignoreFocusOut: true,
         }
@@ -1502,7 +1502,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
     const existingDlls = detectInstalledGmRdbModules(srcdsSelection.garrysmodPath);
     const existingDll = existingDlls[0];
     if (existingDlls.length === 0) {
-        const installChoice = await askWizardChoice('GMod Debugger Setup — gm_rdb', 'gm_rdb debugger module was not found in garrysmod/lua/bin/', [
+        const installChoice = await askWizardChoice('Debugger Setup — gm_rdb', 'gm_rdb debugger module was not found in garrysmod/lua/bin/', [
             { label: '$(cloud-download) Install gm_rdb', value: 'install' as const },
             { label: '$(remove) Skip for now', value: 'skip' as const },
         ]);
@@ -1519,7 +1519,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
         }
     } else {
         const latestRelease = await fetchReleaseForCurrentExtensionChannel().catch(() => null);
-        const updateChoice = await askWizardChoice('GMod Debugger Setup — gm_rdb', `gm_rdb (${existingDlls.join(', ')}) is already installed`, [
+        const updateChoice = await askWizardChoice('Debugger Setup — gm_rdb', `gm_rdb (${existingDlls.join(', ')}) is already installed`, [
             {
                 label: latestRelease ? `$(cloud-download) Update to ${latestRelease.tag_name}` : '$(cloud-download) Update to the latest release',
                 value: 'update' as const,
@@ -1559,7 +1559,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
             },
         ],
         {
-            title: 'GMod Debugger Setup (2/4) — Debug Type',
+            title: 'Debugger Setup (2/4) — Debug Type',
             placeHolder: 'How should VS Code connect to SRCDS?',
             ignoreFocusOut: true,
         }
@@ -1590,7 +1590,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
             },
         ],
         {
-            title: 'GMod Debugger Setup (3/4) — Workspace Mapping',
+            title: 'Debugger Setup (3/4) — Workspace Mapping',
             placeHolder: 'Confirm how your workspace maps to the SRCDS filesystem',
             ignoreFocusOut: true,
         }
@@ -1620,7 +1620,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
     const config: DebugConfig = {
         type: GMOD_DEBUGGER_TYPE,
         request: requestPick.value,
-        name: requestPick.value === 'attach' ? '[SERVER] Attach to SRCDS' : 'GMod Launch (SRCDS)',
+        name: requestPick.value === 'attach' ? '[SERVER] Attach to SRCDS' : '[SERVER] Launch SRCDS',
         host: '127.0.0.1',
         port: DEFAULT_RDB_PORT,
         sourceRoot,
@@ -1645,7 +1645,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
 
     const preview = JSON.stringify(config, null, 4);
     const confirm = await vscode.window.showInformationMessage(
-        'Review your GMod debug configuration.',
+        'Review your debug configuration.',
         {
             detail: preview,
             modal: true,
@@ -1675,7 +1675,7 @@ export async function runGmodDebugSetupWizard(context: vscode.ExtensionContext, 
     }
 
     const openLaunch = await vscode.window.showInformationMessage(
-        'GMod debug configuration written to .vscode/launch.json.',
+        'Debug configuration written to .vscode/launch.json.',
         'Open launch.json'
     );
     if (openLaunch === 'Open launch.json') {
