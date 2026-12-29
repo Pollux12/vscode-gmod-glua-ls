@@ -117,7 +117,7 @@ export function resolveWorkspacePath(input: string, sourceRoot?: string): string
 
 let annotationsRoot: () => string | undefined = () => undefined;
 
-/** Where the GMod API annotations live, so their files can be shown as `[GMod API] player.lua`. */
+/** Where the GMod API annotations live, so their files can be shown as `[API] player.lua`. */
 export function setAnnotationsRoot(getter: () => string | undefined): void {
     annotationsRoot = getter;
 }
@@ -132,7 +132,7 @@ export function displayPath(fsPath: string): string {
     if (apiRoot) {
         const relative = path.relative(apiRoot, fsPath);
         if (relative && !relative.startsWith('..') && !path.isAbsolute(relative)) {
-            return `[GMod API] ${relative.replace(/\\/g, '/')}`;
+            return `[API] ${relative.replace(/\\/g, '/')}`;
         }
     }
     const folders = vscode.workspace.workspaceFolders ?? [];

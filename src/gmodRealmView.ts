@@ -79,7 +79,7 @@ export function registerGmodRealmView(
                     kind: vscode.QuickPickItemKind.Separator
                 });
                 items.push({
-                    label: '$(debug-configure) Set up GMod Debugger',
+                    label: '$(debug-configure) Set up debugger',
                     description: 'Create a gluals_gmod launch configuration',
                     action: 'setup'
                 });
@@ -89,14 +89,14 @@ export function registerGmodRealmView(
                     kind: vscode.QuickPickItemKind.Separator
                 });
                 items.push({
-                    label: '$(debug-configure) Setup / update GMod debugger',
+                    label: '$(debug-configure) Set up or update debugger',
                     description: 'Regenerate or repair launch mappings',
                     action: 'setup'
                 });
             }
 
             const selected = await vscode.window.showQuickPick(items, {
-                placeHolder: 'Select GMod Lua Execution Realm'
+                placeHolder: 'Select Lua Execution Realm'
             });
 
             if (selected) {

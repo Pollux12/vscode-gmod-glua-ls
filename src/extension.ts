@@ -1328,7 +1328,7 @@ async function showSyntaxTree(): Promise<void> {
  */
 async function updateGmodAnnotations(): Promise<void> {
     if (!gmodAnnotationManager) {
-        vscode.window.showErrorMessage('GMod annotation manager is not ready yet. Please wait a moment or restart the language server.');
+        vscode.window.showErrorMessage('Annotation manager is not ready yet. Please wait a moment or restart the language server.');
         return;
     }
     await gmodAnnotationManager.updateAnnotations();
@@ -1339,7 +1339,7 @@ async function updateGmodAnnotations(): Promise<void> {
  */
 async function removeGmodAnnotations(): Promise<void> {
     if (!gmodAnnotationManager) {
-        vscode.window.showErrorMessage('GMod annotation manager is not ready yet. Please wait a moment or restart the language server.');
+        vscode.window.showErrorMessage('Annotation manager is not ready yet. Please wait a moment or restart the language server.');
         return;
     }
     await gmodAnnotationManager.removeAnnotations();
@@ -1417,7 +1417,7 @@ async function runGmodControlCommand(command: GmodControlCommand, args: Record<s
         await executeGmodControlCommand(command, args);
     } catch (error) {
         const errorMessage = error instanceof Error ? error.message : String(error);
-        vscode.window.showErrorMessage(`GMod debug command "${command}" failed: ${errorMessage}`);
+        vscode.window.showErrorMessage(`Debug command "${command}" failed: ${errorMessage}`);
     }
 }
 
@@ -1590,7 +1590,7 @@ async function setGmodRealm(realm?: string): Promise<void> {
     const pickedRealm = realm ?? await vscode.window.showQuickPick(
         [...GMOD_REALMS],
         {
-            title: 'Select GMod Lua Execution Realm',
+            title: 'Select Lua Execution Realm',
             placeHolder: `Current: ${getPersistedGmodRealm()}`
         }
     );
@@ -1621,7 +1621,7 @@ async function setGmodRealm(realm?: string): Promise<void> {
         await session.customRequest('setRealm', { realm: selectedRealm });
     }
     gmodRealmProvider?.refresh();
-    vscode.window.showInformationMessage(`GMod Lua execution realm set to ${selectedRealm}.`);
+    vscode.window.showInformationMessage(`Lua execution realm set to ${selectedRealm}.`);
 }
 
 export function onDidStartDebugSession(session: vscode.DebugSession): void {

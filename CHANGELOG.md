@@ -2,6 +2,18 @@
 
 ---
 
+## [Unreleased]
+> Name completion and navigation
+
+## Language Server
+
+- Autocomplete ConVars, console commands, timers, fonts and language phrases registered in your workspace.
+- Hover over a name to see its registration, help text, default value, timer settings, font data or translations.
+- Use Go to Definition and Find All References on registered names. Unrelated strings with the same text are excluded.
+- Type `#` in a string to complete a language phrase. Go to Definition opens the matching `language.Add` call or translation line in a `.properties` file.
+
+---
+
 ## [1.4.8] [Pre-Release] - 2026-12-29
 > Performance, Metatables & Type Inference
 

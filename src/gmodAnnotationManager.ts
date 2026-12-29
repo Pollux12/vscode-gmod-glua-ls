@@ -227,13 +227,13 @@ export class GmodAnnotationManager implements vscode.Disposable {
         if (overridePath) {
             console.log(`[GLuaLS] Using custom annotation path override: ${overridePath}`);
             if (!this.isAccessibleDirectory(overridePath)) {
-                vscode.window.showWarningMessage(`Custom annotations folder cannot be opened or is not a folder: "${overridePath}". Please check the "gluals.gmod.annotationsPath" setting or .gluarc.json.`);
+                vscode.window.showWarningMessage(`Custom annotations folder cannot be opened or is not a folder: "${overridePath}". Please check "gluals.ls.annotationPath" in VS Code or "gmod.annotationsPath" in .gluarc.json.`);
             }
             return;
         }
 
         if (!enabled) {
-            console.log('GMod annotations auto-load is disabled');
+            console.log('Annotation auto-load is disabled');
             return;
         }
 
@@ -242,11 +242,11 @@ export class GmodAnnotationManager implements vscode.Disposable {
         this.maybeWarnAboutAdvancedSource(source);
 
         if (this.annotationsExist() && this.isCurrentAnnotationSource(this.readLocalMetadata(), source)) {
-            console.log(`[GLuaLS] GMod annotations already exist at ${this.annotationsPath} (${describeAnnotationSource(source)})`);
+            console.log(`[GLuaLS] Annotations already exist at ${this.annotationsPath} (${describeAnnotationSource(source)})`);
             return;
         }
 
-        console.log(`[GLuaLS] GMod annotations not found or from a different source, downloading ${describeAnnotationSource(source)}...`);
+        console.log(`[GLuaLS] Annotations not found or from a different source, downloading ${describeAnnotationSource(source)}...`);
         await this.downloadAnnotations();
     }
 
@@ -286,7 +286,7 @@ export class GmodAnnotationManager implements vscode.Disposable {
 
             if (needsSourceRefresh || hasRemoteUpdate) {
                 const action = await vscode.window.showInformationMessage(
-                    `GMod GLuaLS annotations update available for ${describeAnnotationSource(source)}.`,
+                    `GLuaLS annotations update available for ${describeAnnotationSource(source)}.`,
                     'Update Now',
                     'Later'
                 );
@@ -307,7 +307,7 @@ export class GmodAnnotationManager implements vscode.Disposable {
         await vscode.window.withProgress(
             {
                 location: vscode.ProgressLocation.Notification,
-                title: 'Downloading GMod annotations...',
+                title: 'Downloading annotations...',
                 cancellable: false,
             },
             async (progress) => {
@@ -322,14 +322,14 @@ export class GmodAnnotationManager implements vscode.Disposable {
         try {
             const source = this.getAnnotationSource();
             await this.downloadAnnotationsZip();
-            console.log(`[GLuaLS] GMod annotations downloaded successfully from ${describeAnnotationSource(source)}`);
-            vscode.window.showInformationMessage(`GMod GLuaLS annotations downloaded successfully (${describeAnnotationSource(source)})`);
+            console.log(`[GLuaLS] Annotations downloaded successfully from ${describeAnnotationSource(source)}`);
+            vscode.window.showInformationMessage(`GLuaLS annotations downloaded successfully (${describeAnnotationSource(source)})`);
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
-            console.error('Failed to download GMod annotations:', errorMessage);
+            console.error('Failed to download annotations:', errorMessage);
             vscode.window.showErrorMessage(
-                `Could not download GMod annotations: ${errorMessage}. `
-                + 'Check your internet connection, then run "GLua: Download GMod Annotations" from the Command Palette to try again.'
+                `Could not download annotations: ${errorMessage}. `
+                + 'Check your internet connection, then run "Update GLuaLS Annotations" from the Command Palette to try again.'
             );
         }
     }
@@ -338,8 +338,8 @@ export class GmodAnnotationManager implements vscode.Disposable {
         try {
             const source = this.getAnnotationSource();
             await this.downloadAnnotationsZip();
-            console.log(`[GLuaLS] GMod annotations updated successfully from ${describeAnnotationSource(source)}`);
-            vscode.window.showInformationMessage(`GMod GLuaLS annotations updated successfully (${describeAnnotationSource(source)})`);
+            console.log(`[GLuaLS] Annotations updated successfully from ${describeAnnotationSource(source)}`);
+            vscode.window.showInformationMessage(`GLuaLS annotations updated successfully (${describeAnnotationSource(source)})`);
 
             const action = await vscode.window.showInformationMessage(
                 'Annotations updated. Restart language server to apply changes?',
@@ -352,19 +352,19 @@ export class GmodAnnotationManager implements vscode.Disposable {
             }
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
-            console.error('Failed to update GMod annotations:', errorMessage);
-            vscode.window.showErrorMessage(`Could not update GMod annotations: ${errorMessage}. Check your internet connection, then run "GLua: Update GMod Annotations" from the Command Palette to try again.`);
+            console.error('Failed to update annotations:', errorMessage);
+            vscode.window.showErrorMessage(`Could not update annotations: ${errorMessage}. Check your internet connection, then run "Update GLuaLS Annotations" from the Command Palette to try again.`);
         }
     }
 
     public async removeAnnotations(): Promise<void> {
         if (!this.annotationsExist()) {
-            vscode.window.showInformationMessage('GMod annotations are not installed');
+            vscode.window.showInformationMessage('Annotations are not installed');
             return;
         }
 
         const action = await vscode.window.showWarningMessage(
-            'Remove GMod annotations? They will be re-downloaded on next start if auto-load is enabled.',
+            'Remove annotations? They will be re-downloaded on next start if auto-load is enabled.',
             'Remove',
             'Cancel'
         );
@@ -375,7 +375,7 @@ export class GmodAnnotationManager implements vscode.Disposable {
 
         try {
             fs.rmSync(this.annotationsPath, { recursive: true, force: true });
-            vscode.window.showInformationMessage('GMod annotations removed');
+            vscode.window.showInformationMessage('Annotations removed');
 
             const restartAction = await vscode.window.showInformationMessage(
                 'Restart language server to apply changes?',
@@ -388,7 +388,7 @@ export class GmodAnnotationManager implements vscode.Disposable {
             }
         } catch (error) {
             const errorMessage = error instanceof Error ? error.message : String(error);
-            vscode.window.showErrorMessage(`Could not remove GMod annotations: ${errorMessage}. Check folder permissions and try again.`);
+            vscode.window.showErrorMessage(`Could not remove annotations: ${errorMessage}. Check folder permissions and try again.`);
         }
     }
 }

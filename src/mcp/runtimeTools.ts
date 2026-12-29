@@ -220,7 +220,7 @@ export function formatRunReport(report: RunReport | null, mapping: GmodSourceMap
             isError: true,
             text: 'The code was sent, but the server returned no result, so the bridge on the server is out of date.\n'
                 + 'Fix: restart the map or server so it loads the updated lua/autorun/debug.lua, and make sure gm_rdb is current '
-                + '(command "GMod Debugger: Check for Updates"). Anything it printed still shows up in server_console.',
+                + '(command "GLuaLS: Check for Debugger Updates"). Anything it printed still shows up in server_console.',
         };
     }
     const lines: string[] = [];
