@@ -26,6 +26,7 @@
 - Fix saved panel methods losing their type when overridden.
 - Fix false `param-type-mismatch` warnings when passing `nil` to parameters with a default.
 - Fix false `param-type-mismatch` warnings when a positional table leaves out optional fields.
+- Fix false `param-type-mismatch` warnings when passing a list that was filled in a loop.
 - Fix analysis hanging on some generic function loops.
 - Fix analysis hanging on some deep metatable inheritance chains.
 - Fix types and diagnostics going stale after edits.
