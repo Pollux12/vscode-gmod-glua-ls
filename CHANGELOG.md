@@ -2,7 +2,7 @@
 
 ---
 
-## [1.4.8] [Pre-Release] - 2026-12-28
+## [1.4.8] [Pre-Release] - 2026-12-29
 > Performance, Metatables & Type Inference
 
 ## Language Server
