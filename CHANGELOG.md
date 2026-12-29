@@ -19,6 +19,7 @@
 - Add support for custom class loaders.
 - Add links and go to definition for `include`, `AddCSLuaFile` and `CompileFile` paths.
 - Add type narrowing after assertion helpers.
+- Lower the default severity of `infer-unguarded-child` from Warning to Information.
 - Fix missing fields on tables passed to register functions.
 - Fix `table.Inherit` not adding the base table's fields.
 - Fix missing fields on `---@type` tables filled by `table.Inherit` or a local helper function.
