@@ -52,7 +52,7 @@
 > >
 > Report bugs or suggest features here: https://github.com/Pollux12/gmod-glua-ls/issues
 >
-> macOS support is currently experimental, expect issues!
+> macOS builds require Apple Silicon. Support is experimental.
 
 Visual Studio Code extension for **[gmod-glua-ls](https://github.com/Pollux12/gmod-glua-ls)**, a rust-based language server, debugger and toolkit for Garry's Mod GLua development.
 
