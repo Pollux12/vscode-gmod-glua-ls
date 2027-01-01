@@ -2,6 +2,51 @@
 
 ---
 
+## [1.4.9] [Pre-Release] - 2027-01-01
+> Various Diagnostic Fixes & Editing Performance
+
+## Language Server
+
+- Improve editing performance on large workspaces by reusing unchanged analysis results.
+- Improve responsiveness when making rapid consecutive edits.
+- Reduce unnecessary re-analysis when editing files containing many functions and classes.
+- Fix incorrect realm warnings when functions are exported through globals or local aliases.
+- Refresh realm warnings in calling files when an exported function’s realm annotation changes.
+- Fix false realm mismatch warnings on shared functions overridden in another realm.
+- Fix false realm mismatch warnings in conditional expressions using `CLIENT` and `SERVER`.
+- Fix false undefined field warnings on dynamically registered VGUI panels.
+- Fix fields assigned to one panel instance appearing on unrelated panels.
+- Fix missing fields on panels created using dynamically constructed names.
+- Fix incorrect member resolution on `BaseClass`.
+- Fix missing fields on tables returned by factory functions.
+- Fix missing fields on tables using dynamically selected metatables.
+- Fix missing instance fields in methods on prototypes selected from a registry.
+- Fix false parameter type warnings when passing tables with a `__call` metatable to functions such as `pcall`.
+- Fix incorrect type inference for tables populated using `table.insert`.
+- Fix incorrect type inference for tables containing both named and numeric fields.
+- Fix false undefined field warnings on tables filled by index or accessed with a compatible union key.
+- Fix false undefined field warnings when a local function uses a fallback for an omitted argument.
+- Fix fields of unknown values and results of unknown function calls being treated as `nil`.
+- Fix false `nil` warnings when a function in another file restores a cleared global.
+- Fix incorrect return type inference when functions return different numbers of values.
+- Fix false parameter type warnings caused by incorrectly inferred function parameters.
+- Fix false parameter type warnings when passing integers to classes based on `number`.
+- Fix false parameter type warnings when a class has dynamically computed field names or a parameter type is undeclared.
+- Fix type checking, display and autocomplete for global constants written in backticks in type aliases.
+- Fix overload resolution ignoring workspace and library priority.
+- Fix false duplicate field warnings across files with matching field types.
+- Fix false undefined global warnings in files loaded with `CompileFile` and a custom `setfenv` environment.
+- Fix false `gmod-null-check` warnings when a condition also checks `IsValid()` or compares against `NULL`.
+- Fix false network message warnings when passing `net.Receive` to helper functions.
+- Fix incorrect network payload analysis inside `pcall` and `xpcall`.
+- Fix incorrect library precedence when resolving globals.
+- Fix `undefined-global` diagnostic suppression being ignored on assignments.
+- Fix documentation annotations on function aliases and `@param self` on colon methods.
+- Fix annotations at the end of a function or table’s opening line attaching to the wrong declaration.
+- Fix syntax errors when using `goto` as an identifier.
+
+---
+
 ## [1.4.8] [Pre-Release] - 2026-12-29
 > Performance, Metatables & Type Inference
 
